@@ -1,0 +1,70 @@
+/* OJITOS - Colores y accesibilidad */
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 48px;
+  color: #FFFF00;
+  margin-bottom: 5px;
+}
+
+h2 {
+  font-size: 28px;
+  color: #FFFFFF;
+}
+
+p {
+  font-size: 22px;
+}
+
+/* Botones grandes, fáciles de tocar */
+button {
+  background-color: #FFFF00;
+  color: #000000;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 15px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 160px;
+}
+
+button:hover {
+  background-color: #FFFFFF;
+}
+
+/* Cuadros para escribir */
+input {
+  font-size: 22px;
+  padding: 15px;
+  margin: 8px;
+  border-radius: 12px;
+  border: 3px solid #FFFF00;
+  width: 90%;
+  max-width: 400px;
+}
+
+/* Caja del chat */
+#mensajes {
+  background-color: #222222;
+  border-radius: 12px;
+  padding: 15px;
+  min-height: 200px;
+  text-align: left;
+  margin-bottom: 15px;
+}

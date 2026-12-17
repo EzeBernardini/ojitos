@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ojitos</title>
+  <!-- Se conecta con el archivo de colores -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <h1>Ojitos</h1>
+    <p>Tu asistente para personas con discapacidad visual</p>
+
+    <!-- PASO 1: PRIMERA VEZ -->
+    <div id="menu-inicio">
+      <h2>Primera vez, vamos a conocernos</h2>
+
+      <label>¿De dónde sos?</label>
+      <button onclick="elegirPais('Argentina')">Argentina</button>
+      <button onclick="elegirPais('Mexico')">México</button>
+      <button onclick="elegirPais('Estados Unidos')">Estados Unidos</button>
+
+      <br><br>
+      <label>¿Qué voz querés?</label>
+      <button onclick="elegirVoz('masculina')">Masculina</button>
+      <button onclick="elegirVoz('femenina')">Femenina</button>
+
+      <br><br>
+<label>¿Cómo te llamás vos?</label> 
+<input id="nombre-usuario" type="text" placeholder="Ejemplo: María"> <br>
+      <label>¿Querés cambiarme el nombre?</label>
+      <input id="nombre-ojitos" type="text" placeholder="Si no, queda Ojitos">
+      <button onclick="guardarNombre()">Guardar</button>
+    </div>
+
+    <!-- PASO 2: CHAT -->
+    <div id="chat" style="display:none;">
+      <div id="mensajes"></div>
+      <input id="texto-usuario" type="text" placeholder="Escribí o hablá con Ojitos...">
+      <button onclick="enviarMensaje()">Enviar</button>
+      <button onclick="hablar()">🎤 Hablar</button>
+    </div>
+
+  </main>
+
+  <!-- Se conecta con el archivo del cerebro -->
+  <script src="script.js"></script>
+</body>
+</html>
