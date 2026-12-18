@@ -80,19 +80,48 @@ function enviarMensaje() {
   mostrarMensaje(nombreOjitos + ": " + respuesta);
   hablarEnVozAlta(respuesta);
 }
+function seleccionarVoz(preferencia) {
+  const voces = window.speechSynthesis.getVoices();
+  const vocesEspanol = voces.filter(v => v.lang.toLowerCase().startsWith("es"));
+
+  if (preferencia === "masculina") {
+    // Busca nombres comunes de voces masculinas en español (Microsoft/Windows y otros)
+    const masculina = vocesEspanol.find(v =>
+      /pablo|diego|jorge|raul|raúl|tomas|tomás|mateo|martin|martín|alvaro|álvaro|carlos|male|hombre/i.test(v.name)
+    );
+    if (masculina) return masculina;
+  } else {
+    const femenina = vocesEspanol.find(v =>
+      /sabina|helena|elena|camila|sofia|sofía|lucia|lucía|mia|mía|paloma|female|mujer/i.test(v.name)
+    );
+    if (femenina) return femenina;
+  }
+
+  // Respaldo: primera voz en español disponible o la que elija el navegador
+  return vocesEspanol[0] || null;
+}
 
 function hablarEnVozAlta(texto) {
-  // Usa la voz del navegador, sin guardar nada
+  window.speechSynthesis.cancel();
   let vozHabla = new SpeechSynthesisUtterance(texto);
   vozHabla.lang = "es-AR";
-  // Si eligió masculina, voz un poco más grave
-  if (voz === "masculina") {
-    vozHabla.pitch = 0.7;
-  } else {
-    vozHabla.pitch = 1.1;
+
+  const vozElegida = seleccionarVoz(voz);
+  if (vozElegida) {
+    vozHabla.voice = vozElegida;
+    vozHabla.lang = vozElegida.lang;
   }
+
+  // Ajuste suave extra solo si no se encontró una voz masculina real
+  if (voz === "masculina" && (!vozElegida || !/pablo|diego|jorge|raul|raúl|tomas|tomás|mateo|martin|martín|alvaro|álvaro|carlos|male|hombre/i.test(vozElegida.name))) {
+    vozHabla.pitch = 0.8;
+  } else {
+    vozHabla.pitch = 1.0;
+  }
+
   window.speechSynthesis.speak(vozHabla);
 }
+
 
 function hablar() {
   alert("En la próxima versión, acá vas a poder hablar con el micrófono. Por ahora escribí en el cuadrito.");
